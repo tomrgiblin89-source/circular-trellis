@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circular Trellis — 3D Night View</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #04060b; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #app { position: fixed; inset: 0; }
+  #app canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #cfc6b4; font-size: 14px; letter-spacing: .04em; }
+  .hud { position: fixed; left: 14px; top: calc(12px + env(safe-area-inset-top)); color: #efe8da; text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; max-width: 70vw; }
+  .hud h1 { margin: 0 0 3px; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+  .hud p { margin: 0; font-size: 11.5px; line-height: 1.45; color: #c9c1b1; }
+  .views { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 6px; background: rgba(12,14,20,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,.08); }
+  .views button { appearance: none; border: 0; background: transparent; color: #d9d2c4; font: 500 12.5px/1 inherit; padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .views button.on { background: #efe6d2; color: #16130e; }
+  .hint { position: fixed; right: 14px; top: calc(14px + env(safe-area-inset-top)); color: #a59d8e; font-size: 11px; pointer-events: none; }
+  body.still .hud, body.still .views, body.still .hint, body.still #loading { display: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading">Building the scene…</div>
+<div class="hud">
+  <h1>Circular trellis · night</h1>
+  <p>Patio 22′ Ø · 18″ rubble band · 5 columns on the band (20′-6″ Ø)<br>4×4 circular beam at 104″ · 30 spokes ≈26″ o.c. · 60 pin LEDs</p>
+</div>
+<div class="hint">Drag to orbit · pinch to zoom</div>
+<div class="views">
+  <button data-view="hero" class="on">Eye level</button>
+  <button data-view="walk">Sidewalk B</button>
+  <button data-view="overview">Overview</button>
+  <button data-view="plan">Plan</button>
+  <button data-view="fireside">Fireside</button>
+</div>
+<script>if (new URLSearchParams(location.search).get('still')) document.body.classList.add('still');</script>
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>
